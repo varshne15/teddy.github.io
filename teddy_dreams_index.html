@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teddy Dreams | Soft Toys</title>
+<style>
+:root {
+  --pink: #f6b8cb;
+  --pink-dark: #d96b91;
+  --lavender: #dcd2f5;
+  --cream: #fff8ee;
+  --ink: #493b4b;
+  --white: #ffffff;
+  --shadow: 0 10px 28px rgba(111, 75, 105, .12);
+}
+*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+body{font-family:"Trebuchet MS",Arial,sans-serif;color:var(--ink);background:#fffafc;line-height:1.65}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);padding:14px 7%;display:flex;align-items:center;justify-content:space-between;box-shadow:0 3px 15px rgba(90,60,80,.07)}
+.logo{font-size:1.45rem;font-weight:800;color:var(--pink-dark);text-decoration:none}
+nav{display:flex;gap:20px;align-items:center}
+nav a{color:var(--ink);text-decoration:none;font-size:.92rem;font-weight:600}
+nav a:hover{color:var(--pink-dark)}
+.cart-pill{background:var(--lavender);padding:7px 13px;border-radius:30px;font-weight:700;white-space:nowrap}
+.menu-btn{display:none;border:0;background:none;color:var(--ink);font-size:1.7rem;cursor:pointer}
+.hero{min-height:560px;padding:75px 8%;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px;background:linear-gradient(135deg,#fff0f5,#f1eaff 70%,#fff8ed)}
+.hero-copy{max-width:620px}.eyebrow{color:var(--pink-dark);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:.78rem}
+h1{color:#65445f;font-size:clamp(2.6rem,5.4vw,4.7rem);line-height:1.12;margin:13px 0 18px}
+.hero p{font-size:1.15rem;margin-bottom:27px}
+.btn{display:inline-block;background:var(--pink-dark);color:white;border:0;border-radius:30px;padding:13px 24px;font:inherit;font-weight:800;text-decoration:none;cursor:pointer;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-4px);background:#c6537d}
+.hero-art{min-height:350px;display:grid;place-items:center;position:relative}
+.blob{width:min(390px,80vw);height:330px;border-radius:48% 52% 45% 55%;background:#f8d6e3;display:grid;place-items:center;transform:rotate(-5deg);box-shadow:var(--shadow)}
+.big-toy{font-size:clamp(9rem,19vw,14rem);transform:rotate(5deg);filter:drop-shadow(0 12px 8px rgba(90,50,70,.12))}
+.float{position:absolute;font-size:2.3rem;animation:bob 3s ease-in-out infinite}
+.float.one{top:7%;left:10%}.float.two{right:5%;bottom:9%;animation-delay:1s}.float.three{right:2%;top:12%;animation-delay:.5s}
+@keyframes bob{50%{transform:translateY(-12px) rotate(8deg)}}
+section{padding:72px 8%}.section-head{text-align:center;max-width:700px;margin:0 auto 34px}
+.section-head h2{font-size:clamp(2rem,4vw,2.7rem);color:#65445f;margin-bottom:8px}
+.section-head p{color:#776977}
+.about{background:var(--cream);text-align:center}.about-text{max-width:780px;margin:auto;font-size:1.05rem}
+.products{background:#fffafc}.filters{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:0 auto 28px}
+.filter-btn{border:1px solid #e8c8d8;background:white;color:var(--ink);border-radius:25px;padding:9px 17px;font:inherit;cursor:pointer}
+.filter-btn.active,.filter-btn:hover{background:var(--lavender);border-color:var(--lavender)}
+.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.product-card{background:white;border-radius:22px;padding:17px;box-shadow:var(--shadow);transition:transform .28s,box-shadow .28s;text-align:center}
+.product-card:hover{transform:translateY(-8px);box-shadow:0 16px 32px rgba(111,75,105,.17)}
+.product-card[hidden]{display:none}
+.product-art{height:190px;border-radius:17px;display:grid;place-items:center;font-size:6.7rem;margin-bottom:15px;background:linear-gradient(135deg,#ffe8ef,#eee8ff)}
+.product-card:nth-child(2) .product-art,.product-card:nth-child(5) .product-art{background:linear-gradient(135deg,#f4eaff,#fff0df)}
+.product-card:nth-child(3) .product-art,.product-card:nth-child(6) .product-art{background:linear-gradient(135deg,#fff0df,#ffe5ef)}
+.product-card h3{color:#65445f;font-size:1.15rem}.price{color:var(--pink-dark);font-size:1.15rem;font-weight:800;margin:5px 0 13px}
+.add-btn{width:100%;padding:10px 14px;font-size:.93rem}
+.categories{background:#f7f1ff}.category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.category-card{background:white;border-radius:20px;padding:28px 15px;text-align:center;box-shadow:var(--shadow)}
+.category-card span{font-size:3.2rem;display:block;margin-bottom:8px}.category-card h3{color:#65445f}
+.why{background:var(--cream)}.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:950px;margin:auto}
+.why-item{text-align:center;padding:20px}.why-item span{font-size:2.5rem;display:block;margin-bottom:8px}.why-item h3{color:#65445f;margin-bottom:5px}
+.faq-list{max-width:760px;margin:auto}details{background:white;padding:18px 20px;margin:12px 0;border-radius:15px;box-shadow:var(--shadow)}
+summary{cursor:pointer;font-weight:800;color:#65445f}details p{padding-top:10px;color:#6d606d}
+.contact{background:linear-gradient(135deg,#fff0f5,#f1eaff);text-align:center}
+.contact-card{max-width:650px;margin:auto;background:white;padding:30px;border-radius:22px;box-shadow:var(--shadow)}
+.contact-card p{margin:8px 0}
+footer{background:#65445f;color:white;text-align:center;padding:24px 7%;font-size:.9rem}
+.reveal{opacity:0;transform:translateY(35px);transition:opacity .75s ease,transform .75s ease}
+.reveal.show{opacity:1;transform:translateY(0)}
+.toast{position:fixed;right:18px;bottom:18px;background:#65445f;color:white;padding:12px 18px;border-radius:12px;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);pointer-events:none;transition:.25s;z-index:50}
+.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:850px){header{padding:13px 5%}nav{gap:12px}nav a{font-size:.84rem}.hero{padding:60px 6%}section{padding:60px 6%}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.menu-btn{display:block}header{flex-wrap:wrap}nav{display:none;width:100%;flex-direction:column;align-items:flex-start;padding:15px 0 5px}nav.open{display:flex}.cart-pill{margin-left:auto;margin-right:12px}.hero{grid-template-columns:1fr;text-align:center;padding-top:55px}.hero-art{min-height:280px}.blob{height:260px}.product-grid,.category-grid,.why-grid{grid-template-columns:1fr}.product-art{height:180px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- HEADER SECTION -->
+<header>
+  <a class="logo" href="#home">🧸 Teddy Dreams</a>
+  <div class="cart-pill" aria-live="polite">🛍️ Cart: <span id="cartCount">0</span></div>
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  <nav id="navMenu">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#products">Products</a>
+    <a href="#categories">Categories</a><a href="#faqs">FAQs</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <div class="eyebrow">Soft hugs, happy hearts</div>
+    <h1>A Little Cuddle,<br>A Lot of Happiness!</h1>
+    <p>Discover your favourite fluffy friends.</p>
+    <a class="btn" href="#products">Explore Collection</a>
+  </div>
+  <div class="hero-art" aria-label="Cute teddy bear illustration">
+    <div class="blob"><div class="big-toy">🧸</div></div>
+    <span class="float one">✨</span><span class="float two">💗</span><span class="float three">🌸</span>
+  </div>
+</section>
+
+<!-- ABOUT US SECTION -->
+<section class="about reveal" id="about">
+  <div class="section-head"><h2>Welcome to Teddy Dreams</h2><p>A little world full of fluffy happiness.</p></div>
+  <p class="about-text">At Teddy Dreams, we celebrate the joy of soft toys and thoughtful gifts. Explore our cute collection of cuddly companions, from classic teddy bears to playful animal friends. Find a little friend to make someone's day extra special.</p>
+</section>
+
+<!-- PRODUCTS SECTION -->
+<section class="products reveal" id="products">
+  <div class="section-head"><h2>Our Cuddle Collection</h2><p>Meet your next fluffy friend.</p></div>
+  <div class="filters" aria-label="Filter products by category">
+    <button class="filter-btn active" data-filter="all">All Toys</button>
+    <button class="filter-btn" data-filter="teddy">Teddy Bears</button>
+    <button class="filter-btn" data-filter="animals">Animals</button>
+    <button class="filter-btn" data-filter="fantasy">Fantasy Toys</button>
+  </div>
+  <div class="product-grid">
+    <article class="product-card" data-category="teddy"><div class="product-art" role="img" aria-label="Teddy bear">🧸</div><h3>Teddy Bear</h3><p class="price">Rs. 499</p><button class="btn add-btn" data-name="Teddy Bear">Add to Cart</button></article>
+    <article class="product-card" data-category="animals"><div class="product-art" role="img" aria-label="Cute bunny">🐰</div><h3>Cute Bunny</h3><p class="price">Rs. 399</p><button class="btn add-btn" data-name="Cute Bunny">Add to Cart</button></article>
+    <article class="product-card" data-category="fantasy"><div class="product-art" role="img" aria-label="Pink unicorn">🦄</div><h3>Pink Unicorn</h3><p class="price">Rs. 599</p><button class="btn add-btn" data-name="Pink Unicorn">Add to Cart</button></article>
+    <article class="product-card" data-category="animals"><div class="product-art" role="img" aria-label="Baby elephant">🐘</div><h3>Baby Elephant</h3><p class="price">Rs. 449</p><button class="btn add-btn" data-name="Baby Elephant">Add to Cart</button></article>
+    <article class="product-card" data-category="animals"><div class="product-art" role="img" aria-label="Cute panda">🐼</div><h3>Cute Panda</h3><p class="price">Rs. 549</p><button class="btn add-btn" data-name="Cute Panda">Add to Cart</button></article>
+    <article class="product-card" data-category="animals"><div class="product-art" role="img" aria-label="Fluffy cat">🐱</div><h3>Fluffy Cat</h3><p class="price">Rs. 349</p><button class="btn add-btn" data-name="Fluffy Cat">Add to Cart</button></article>
+  </div>
+</section>
+
+<!-- CATEGORIES SECTION -->
+<section class="categories reveal" id="categories">
+  <div class="section-head"><h2>Shop by Category</h2><p>Choose the kind of cuteness you love.</p></div>
+  <div class="category-grid">
+    <div class="category-card"><span>🧸</span><h3>Teddy Bears</h3></div>
+    <div class="category-card"><span>🐰</span><h3>Animals</h3></div>
+    <div class="category-card"><span>🦄</span><h3>Fantasy Toys</h3></div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US SECTION -->
+<section class="why reveal" id="why">
+  <div class="section-head"><h2>Why Choose Teddy Dreams?</h2><p>Little reasons to love our fluffy collection.</p></div>
+  <div class="why-grid">
+    <div class="why-item"><span>🎀</span><h3>Adorable Choices</h3><p>Cute companions for every kind of toy lover.</p></div>
+    <div class="why-item"><span>🎁</span><h3>Gift-Ready Ideas</h3><p>Find a sweet surprise for someone special.</p></div>
+    <div class="why-item"><span>💗</span><h3>Made for Smiles</h3><p>Bring a little extra joy to your day.</p></div>
+  </div>
+</section>
+
+<!-- FAQ SECTION -->
+<section class="reveal" id="faqs">
+  <div class="section-head"><h2>Frequently Asked Questions</h2><p>Quick answers to common questions.</p></div>
+  <div class="faq-list">
+    <details><summary>What soft toys are available?</summary><p>Our collection includes a teddy bear, bunny, unicorn, elephant, panda and fluffy cat.</p></details>
+    <details><summary>How can I add a toy to the cart?</summary><p>Choose a product and click its “Add to Cart” button. The cart count will update on this page.</p></details>
+    <details><summary>How can I contact Teddy Dreams?</summary><p>Please use the contact details shown below. Replace the placeholders with your shop's details.</p></details>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact reveal" id="contact">
+  <div class="section-head"><h2>Say Hello! 💌</h2><p>We would love to hear from you.</p></div>
+  <div class="contact-card">
+    <p><strong>Shop address:</strong> Add details here</p>
+    <p><strong>Phone:</strong> Add details here</p>
+    <p><strong>Email:</strong> Add details here</p>
+  </div>
+</section>
+
+<!-- FOOTER SECTION -->
+<footer>
+  <p>🧸 Teddy Dreams — A Little Cuddle, A Lot of Happiness!</p>
+  <p>© 2026 Teddy Dreams. All rights reserved.</p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// Mobile navigation menu
+const menuBtn = document.getElementById("menuBtn");
+const navMenu = document.getElementById("navMenu");
+menuBtn.addEventListener("click", function () {
+  const isOpen = navMenu.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", isOpen);
+});
+navMenu.querySelectorAll("a").forEach(function (link) {
+  link.addEventListener("click", function () {
+    navMenu.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+  });
+});
+
+// Product category filters
+const filterButtons = document.querySelectorAll(".filter-btn");
+const productCards = document.querySelectorAll(".product-card");
+filterButtons.forEach(function (button) {
+  button.addEventListener("click", function () {
+    const selectedCategory = button.dataset.filter;
+    filterButtons.forEach(function (item) { item.classList.remove("active"); });
+    button.classList.add("active");
+    productCards.forEach(function (card) {
+      card.hidden = selectedCategory !== "all" && card.dataset.category !== selectedCategory;
+    });
+  });
+});
+
+// Add products to the cart count
+let cartCount = 0;
+const cartCountDisplay = document.getElementById("cartCount");
+const toast = document.getElementById("toast");
+let toastTimer;
+document.querySelectorAll(".add-btn").forEach(function (button) {
+  button.addEventListener("click", function () {
+    cartCount++;
+    cartCountDisplay.textContent = cartCount;
+    toast.textContent = button.dataset.name + " added to cart!";
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 1800);
+  });
+});
+
+// Reveal sections when they enter the screen
+const revealObserver = new IntersectionObserver(function (entries) {
+  entries.forEach(function (entry) {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.2 });
+document.querySelectorAll(".reveal").forEach(function (section) {
+  revealObserver.observe(section);
+});
+</script>
+</body>
+</html>
